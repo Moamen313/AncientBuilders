@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="description" content="BIM Services in Dubai - Modeling, Coordination, Shop Drawings">
+<meta name="keywords" content="BIM, MEP, Shop Drawing, Dubai BIM">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ancient Builders Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#0f0f0f;
+--soft:#181818;
+--card:#222;
+--gold:#FFD700;
+--border:#333;
+--text:#fff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+font-family:Poppins;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+}
+
+/* LOADER */
+.loader{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+font-size:28px;
+letter-spacing:4px;
+}
+
+/* HEADER */
+header{
+position:fixed;
+width:100%;
+padding:20px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#000a;
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+.logo{letter-spacing:3px}
+
+nav{display:flex;gap:30px}
+
+nav a{
+text-decoration:none;
+color:white;
+font-size:14px;
+letter-spacing:2px;
+position:relative;
+}
+
+nav a.active,
+nav a:hover{color:var(--gold)}
+
+.menu{
+display:none;
+font-size:26px;
+cursor:pointer;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+background:url("images/hero.jpg") center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(#0008,#000);
+}
+
+.hero-content{position:relative}
+
+.hero h1{
+font-size:clamp(40px,7vw,70px);
+letter-spacing:6px;
+}
+
+.hero p{
+margin:20px 0;
+opacity:.8;
+}
+
+.btn{
+display:inline-block;
+padding:12px 30px;
+border:1px solid var(--gold);
+color:var(--gold);
+text-decoration:none;
+transition:.3s;
+}
+
+.btn:hover{
+background:var(--gold);
+color:black;
+}
+
+/* SECTION */
+section{
+padding:110px 6%;
+background:var(--soft);
+text-align:center;
+}
+
+h2{
+margin-bottom:60px;
+letter-spacing:4px;
+font-weight:300;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:var(--card);
+padding:45px;
+border:1px solid var(--border);
+transition:.4s;
+opacity:0;
+transform:translateY(60px);
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.card:hover{
+border-color:var(--gold);
+transform:translateY(-10px);
+}
+
+/* COUNTER */
+.counter{
+display:flex;
+justify-content:center;
+gap:60px;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.num{
+font-size:45px;
+color:var(--gold);
+}
+
+/* SLIDER */
+.slider{max-width:1000px;margin:auto;overflow:hidden;position:relative}
+
+.slides{display:flex;transition:1s}
+
+.slide{min-width:100%;position:relative}
+
+.slide img{
+width:100%;
+height:460px;
+object-fit:cover;
+filter:brightness(.6);
+}
+
+.slide-content{
+position:absolute;
+bottom:30px;
+left:30px;
+opacity:0;
+transform:translateY(40px);
+transition:.7s;
+}
+
+.slide.active .slide-content{
+opacity:1;
+transform:translateY(0);
+}
+
+.controls{
+position:absolute;
+top:50%;
+width:100%;
+display:flex;
+justify-content:space-between;
+transform:translateY(-50%);
+}
+
+.controls button{
+background:#0008;
+border:none;
+color:white;
+font-size:30px;
+padding:10px;
+cursor:pointer;
+}
+
+/* ABOUT */
+.about p{
+max-width:700px;
+margin:auto;
+opacity:.8;
+line-height:1.7;
+}
+
+/* CLIENTS */
+.clients{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+opacity:.6;
+}
+
+/* CONTACT */
+.contact a{margin-top:20px}
+
+/* FOOTER */
+footer{
+padding:40px;
+background:#000;
+text-align:center;
+color:#777;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+nav{
+position:absolute;
+top:70px;
+right:0;
+background:#000;
+flex-direction:column;
+width:200px;
+padding:20px;
+display:none;
+}
+nav.show{display:flex}
+.menu{display:block}
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">ANCIENT BUILDERS</div>
+
+<header>
+<div class="logo">ANCIENT BUILDERS</div>
+<div class="menu" onclick="toggle()">☰</div>
+<nav id="nav">
+<a href="#home">HOME</a>
+<a href="#services">SERVICES</a>
+<a href="#projects">PROJECTS</a>
+<a href="#about">ABOUT</a>
+<a href="#contact">CONTACT</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<h1>BIM SERVICES</h1>
+<p>Precision. Innovation. Excellence.</p>
+<a href="#services" class="btn">Get Started</a>
+</div>
+</section>
+
+<section id="services">
+<h2>OUR EXPERTISE</h2>
+
+<div class="grid">
+<div class="card">BIM Modeling</div>
+<div class="card">MEP Coordination</div>
+<div class="card">Shop Drawings</div>
+<div class="card">Quantity Survey</div>
+<div class="card">AS BUILT</div>
+<div class="card">4D Planning</div>
+<div class="card">BIM Development</div>
+</div>
+
+<div class="counter">
+<div><div class="num" data-val="4">0</div>Projects</div>
+<div><div class="num" data-val="5">0</div>Engineers</div>
+<div><div class="num" data-val="3">0</div>Countries</div>
+</div>
+</section>
+
+<section id="projects">
+<h2>OUR PROJECTS</h2>
+
+<div class="slider" id="slider">
+<div class="slides" id="slides">
+
+<div class="slide">
+<img src="images/newgizabuilding.png">
+<div class="slide-content"><h3>NEW GIZA BUILDING</h3></div>
+</div>
+
+<div class="slide">
+<img src="images/commonmajlas.png">
+<div class="slide-content"><h3>COMMUNITY MAJLIS</h3></div>
+</div>
+
+<div class="slide">
+<img src="images\NeomMosque.png">
+<div class="slide-content"><h3>NEOM MOSQUE</h3></div>
+</div>
+
+<div class="slide">
+<img src="images\neomworkshop.png">
+<div class="slide-content"><h3>NEOM WORKSHOP</h3></div>
+</div>
+
+</div>
+
+<div class="controls">
+<button onclick="prev()">‹</button>
+<button onclick="next()">›</button>
+</div>
+
+</div>
+</section>
+
+<section id="about" class="about">
+<h2>ABOUT US</h2>
+<p>We deliver high-end BIM solutions with precision and efficiency across global construction projects.</p>
+</section>
+
+<section id="contact" class="contact">
+<h2>CONTACT</h2>
+<p>Dubai UAE</p>
+<p>info@ancientbuilders.com</p>
+<a href="https://wa.me/971553809126" class="btn">WhatsApp</a>
+</section>
+
+<footer>© 2026 Ancient Builders Studio</footer>
+
+<script>
+
+/* LOADER */
+window.onload=()=>setTimeout(()=>loader.style.display="none",1000)
+
+/* MENU */
+function toggle(){
+nav.classList.toggle("show")
+}
+
+/* ACTIVE LINK */
+const links=document.querySelectorAll("nav a")
+window.addEventListener("scroll",()=>{
+let fromTop=window.scrollY+100
+links.forEach(link=>{
+let section=document.querySelector(link.hash)
+if(section.offsetTop<=fromTop && section.offsetTop+section.offsetHeight>fromTop){
+link.classList.add("active")
+}else{
+link.classList.remove("active")
+}
+})
+})
+
+/* SCROLL ANIMATION */
+const cards=document.querySelectorAll(".card")
+window.addEventListener("scroll",()=>{
+cards.forEach(card=>{
+if(card.getBoundingClientRect().top<window.innerHeight-100){
+card.classList.add("show")
+}
+})
+})
+
+/* COUNTER */
+let started=false
+const nums=document.querySelectorAll(".num")
+const counter=document.querySelector(".counter")
+
+window.addEventListener("scroll",()=>{
+let top=counter.getBoundingClientRect().top
+if(top<window.innerHeight && !started){
+nums.forEach(n=>{
+let end=+n.dataset.val
+let i=0
+let int=setInterval(()=>{
+i++
+n.innerText=i
+if(i==end) clearInterval(int)
+},20)
+})
+started=true
+}
+})
+
+/* SLIDER */
+let index=0
+const slides=document.getElementById("slides")
+const all=document.querySelectorAll(".slide")
+
+function show(i){
+slides.style.transform=`translateX(-${i*100}%)`
+all.forEach(s=>s.classList.remove("active"))
+all[i].classList.add("active")
+}
+
+function next(){
+index=(index+1)%all.length
+show(index)
+}
+
+function prev(){
+index--
+if(index<0) index=all.length-1
+show(index)
+}
+
+setInterval(next,4000)
+show(index)
+
+</script>
+
+</body>
+</html>
