@@ -466,7 +466,15 @@ all[i].classList.add("active")
 
 function next(){index=(index+1)%all.length;show(index)}
 function prev(){index=index<=0?all.length-1:index-1;show(index)}
+document.addEventListener("click", function(e){
+    const navMenu = document.getElementById("nav");
+    const menuBtn = document.querySelector(".menu");
 
+    // لو القائمة مفتوحة والضغط مش على القائمة نفسها ولا على الزر
+    if(navMenu.classList.contains("show") && !navMenu.contains(e.target) && !menuBtn.contains(e.target)){
+        navMenu.classList.remove("show");
+    }
+});
 setInterval(next,4000)
 show(index)
 
